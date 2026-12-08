@@ -1,0 +1,11 @@
+{% extends "core/base_page.html" %}
+
+{% block panel %}
+  <a class="backlink" href="{% url 'core:module' module.num %}">Модуль {{ module.num }} - {{ module.title }}</a>
+  <div class="module-title-row">
+    <h2 class="module-title">{{ sub.title }}</h2>
+    <button class="progress-toggle" type="button" data-progress-toggle data-progress-key="sub-{{ module.num }}-{{ sub.slug }}" aria-pressed="false">Отметить как пройдено</button>
+  </div>
+  {% include content_template %}
+  {% include "core/_pager.html" %}
+{% endblock %}

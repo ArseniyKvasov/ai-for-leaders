@@ -1,0 +1,28 @@
+<div class="block-prose">
+  <p>Модель читает и пишет текст токенами - фрагментами слов. Контекстное окно - весь объём, который модель видит в момент ответа.</p>
+</div>
+
+<p class="list-title">Что важно помнить:</p>
+<ul class="block-list">
+  <li>В контекст входят системные инструкции, история диалога, файлы и запрос</li>
+  <li>Окно переполняется - старое перестаёт влиять на ответ</li>
+  <li>Больший объём контекста не гарантирует качества</li>
+  <li>Рекомендация: для анализа объёмных материалов используйте контекст до 400 тысяч токенов, если модель поддерживает такой размер</li>
+</ul>
+
+<figure class="block-fig">
+    <div class="ctx-bar" role="img" aria-label="Из чего состоит контекст модели">
+      <div class="ctx-seg ctx-sys" style="flex-basis:14%"></div>
+      <div class="ctx-seg ctx-hist" style="flex-basis:20%"></div>
+      <div class="ctx-seg ctx-docs" style="flex-basis:32%"></div>
+      <div class="ctx-seg ctx-req" style="flex-basis:16%"></div>
+      <div class="ctx-seg ctx-free" style="flex-basis:18%"></div>
+    </div>
+    <div class="ctx-legend">
+      <span class="ctx-item"><i class="ctx-dot ctx-sys"></i>Системные инструкции</span>
+      <span class="ctx-item"><i class="ctx-dot ctx-hist"></i>История диалога</span>
+      <span class="ctx-item"><i class="ctx-dot ctx-docs"></i>Документы и рабочие данные</span>
+      <span class="ctx-item"><i class="ctx-dot ctx-req"></i>Текущий запрос и результаты инструментов</span>
+      <span class="ctx-item"><i class="ctx-dot ctx-free"></i>Свободное пространство</span>
+    </div>
+  </figure>

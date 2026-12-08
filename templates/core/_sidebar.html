@@ -1,0 +1,37 @@
+<li class="module-item case-selection-item{% if request.resolver_match.url_name == 'case-selection' %} is-active{% endif %}">
+  <a class="module-tab{% if request.resolver_match.url_name == 'case-selection' %} is-active{% endif %}" href="{% url 'core:case-selection' %}">
+    <span class="module-num"><svg class="bi case-nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path d="M8 0a1 1 0 0 1 1 1v5.268l4.562-2.634a1 1 0 1 1 1 1.732L10 8l4.562 2.634a1 1 0 1 1-1 1.732L9 9.732V15a1 1 0 1 1-2 0V9.732l-4.562 2.634a1 1 0 1 1-1-1.732L6 8 1.438 5.366a1 1 0 0 1 1-1.732L7 6.268V1a1 1 0 0 1 1-1"/></svg></span>
+    <span class="module-name">Выбор кейса</span>
+    <span class="progress-indicator" data-progress-indicator="case-selection" aria-label="Пройдено"><svg class="bi progress-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg></span>
+  </a>
+</li>
+{% for m in modules %}
+<li class="module-item{% if m.num == active_module %} is-active{% endif %}">
+  <a
+    class="module-tab{% if m.num == active_module %} is-active{% endif %}"
+    href="{% url 'core:module' m.num %}"
+  >
+    <span class="module-num">{{ m.num }}</span>
+    <span class="module-name">{{ m.title }}</span>
+    <span class="progress-indicator" data-progress-indicator="module-{{ m.num }}" aria-label="Пройдено"><svg class="bi progress-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg></span>
+  </a>
+  {% if m.num == active_module and m.sections %}
+  <ul class="subnav">
+    {% for s in m.sections %}
+    <li class="subnav-group">
+      <ul class="subnav-list">
+        {% for sub in s.subs %}
+        <li>
+          <a
+            class="subnav-link{% if sub.slug == active_sub %} is-current{% endif %}"
+            href="{% url 'core:sub' m.num sub.slug %}"
+          >{{ sub.title }}<span class="progress-indicator" data-progress-indicator="sub-{{ m.num }}-{{ sub.slug }}" aria-label="Пройдено"><svg class="bi progress-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg></span></a>
+        </li>
+        {% endfor %}
+      </ul>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</li>
+{% endfor %}

@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI for Leaders{% endblock %}</title>
+  <meta name="description" content="{% block description %}AI for Leaders - программа модулей по работе с искусственным интеллектом для руководителей.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}?v=1">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=33">
+  <script src="{% static 'js/navigation.js' %}?v=1" defer></script>
+  <script src="{% static 'js/practice.js' %}?v=8" defer></script>
+  <script src="{% static 'js/case-selection.js' %}?v=11" defer></script>
+  <script src="{% static 'js/course-progress.js' %}?v=3" defer></script>
+  {% if debug %}<script src="{% static 'js/dev-reload.js' %}" defer></script>{% endif %}
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Центральный университет - на главную"><img src="{% static 'images/central-university-logo.svg' %}" alt="Центральный университет" width="548" height="97"></a>
+      <div class="case-switcher">
+        <button class="case-switcher-button" type="button" data-case-toggle aria-label="Открыть выбранный кейс" aria-expanded="false">
+          <svg class="bi header-case-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5m1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 .772 0M1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5"/></svg>
+          <i data-case-indicator></i>
+        </button>
+        <section class="case-popover is-hidden" data-case-popover aria-label="Выбранный кейс">
+          <span class="case-popover-label">Кейс занятия</span>
+          <strong data-case-title>Кейс не выбран</strong>
+          <p data-case-description>Выберите готовый кейс или добавьте свой.</p>
+          <a href="{% url 'core:case-selection' %}">Посмотреть или сменить</a>
+        </section>
+      </div>
+    </header>
+
+    <main class="site-main">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+</body>
+</html>

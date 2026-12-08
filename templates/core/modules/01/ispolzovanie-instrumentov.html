@@ -1,0 +1,49 @@
+<div class="block-prose">
+  <p>LLM сама по себе не исполнитель: она решает, что делать, а работают инструменты - файлы, программный код, внешние источники.</p>
+</div>
+
+<p class="list-title">Что важно понимать:</p>
+<ul class="block-list">
+  <li>Модель вызывает инструменты: чтение файлов, выполнение кода, поиск</li>
+  <li>Вычисления выполняет код, а не модель</li>
+  <li>Ответ модели и результат расчёта - разные по надёжности вещи</li>
+</ul>
+
+<figure class="block-fig">
+    <svg viewBox="0 0 760 348" role="img" aria-label="Схема: LLM вызывает инструменты и возвращает результат">
+      <rect x="200" y="8" width="360" height="48" rx="10" fill="#fff" stroke="#e0e2e6"/>
+      <text x="380" y="28" text-anchor="middle" font-size="14" fill="#16181d" font-weight="600">Запрос руководителя</text>
+      <text x="380" y="46" text-anchor="middle" font-size="12" fill="#83878f">Проанализируй портфель за квартал</text>
+      <line x1="380" y1="60" x2="380" y2="82" stroke="#b8bcc3" stroke-width="1.5"/>
+      <polygon points="380,88 376,81 384,81" fill="#b8bcc3"/>
+      <rect x="200" y="94" width="360" height="52" rx="12" fill="#16181d"/>
+      <text x="380" y="116" text-anchor="middle" font-size="15" fill="#fff" font-weight="600">LLM</text>
+      <text x="380" y="134" text-anchor="middle" font-size="12" fill="#b9bdc4">определяет, какие действия нужны</text>
+      <line x1="380" y1="150" x2="380" y2="172" stroke="#b8bcc3" stroke-width="1.5"/>
+      <polygon points="380,178 376,171 384,171" fill="#b8bcc3"/>
+      <rect x="30" y="184" width="230" height="70" rx="12" fill="#fff" stroke="#e0e2e6"/>
+      <svg class="bi" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" x="132" y="195" width="26" height="26"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/></svg>
+      <text x="145" y="243" text-anchor="middle" font-size="13" fill="#16181d">Чтение Excel</text>
+      <rect x="265" y="184" width="230" height="70" rx="12" fill="#fff" stroke="#e0e2e6"/>
+      <svg class="bi" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" x="367" y="195" width="26" height="26"><path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/></svg>
+      <text x="380" y="243" text-anchor="middle" font-size="13" fill="#16181d">Расчёты Python</text>
+      <rect x="500" y="184" width="230" height="70" rx="12" fill="#fff" stroke="#e0e2e6"/>
+      <svg class="bi" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" x="602" y="195" width="26" height="26"><path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></svg>
+      <text x="615" y="243" text-anchor="middle" font-size="13" fill="#16181d">Визуализация</text>
+      <line x1="380" y1="258" x2="380" y2="280" stroke="#b8bcc3" stroke-width="1.5"/>
+      <polygon points="380,286 376,279 384,279" fill="#b8bcc3"/>
+      <rect x="140" y="292" width="480" height="48" rx="10" fill="#f4f5f7"/>
+      <text x="380" y="321" text-anchor="middle" font-size="14" fill="#16181d" font-weight="600">Готовый аналитический отчёт</text>
+    </svg>
+  </figure>
+
+<div class="quiz" data-answer="a">
+  <span class="task-label">Тестовый вопрос</span>
+  <p class="quiz-q">В двух отчётах по-разному считают возвраты. Для итоговой суммы комиссий нужно использовать одно правило. С чего начать?</p>
+  <div class="quiz-opts">
+    <button type="button" class="quiz-opt" data-key="a">Согласовать определение возврата и пересчитать данные кодом</button>
+    <button type="button" class="quiz-opt" data-key="b">Попросить модель выбрать правило и сразу пересчитать комиссию</button>
+    <button type="button" class="quiz-opt" data-key="c">Усреднить суммы из двух отчётов и указать результат</button>
+  </div>
+  <p class="quiz-fb is-hidden" data-fb><strong data-fb-label></strong> <span data-fb-text>Сначала согласуйте, что считать возвратом: иначе системы дадут разные результаты даже при правильном расчёте. Затем пересчитайте комиссию кодом по единому правилу.</span></p>
+</div>

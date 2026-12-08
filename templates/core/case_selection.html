@@ -1,0 +1,74 @@
+{% extends "core/base_page.html" %}
+
+{% block panel %}
+<section class="case-selection">
+  <div class="module-title-row">
+    <h1 class="module-title">Выбор кейса</h1>
+    <button class="progress-toggle" type="button" data-progress-toggle data-progress-key="case-selection" aria-pressed="false">Отметить как пройдено</button>
+  </div>
+  <form class="case-form" data-case-form data-api-url="{% url 'core:generate-case' %}">
+    {% csrf_token %}
+    <label class="case-field">
+      <span>В каком направлении вы работаете?</span>
+      <span class="select-wrap"><select name="area" required>
+        <option value="">Выберите направление</option>
+        <option>Клиентский сервис</option>
+        <option>Операции</option>
+        <option>Риски и безопасность</option>
+        <option>Продажи и развитие бизнеса</option>
+        <option>Финансы и аналитика</option>
+        <option>Управление командой</option>
+        <option>ИТ и разработка</option>
+        <option>Другое</option>
+      </select><svg class="bi select-chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg></span>
+    </label>
+
+    <label class="case-field">
+      <span>Какую рабочую задачу хотелось бы улучшить?</span>
+      <textarea name="task" rows="3" maxlength="700" placeholder="Например: сотрудники тратят много времени на поиск ответа во внутренних инструкциях" required></textarea>
+    </label>
+
+    <button class="case-submit" type="submit" data-submit>Собрать кейс</button>
+    <p class="case-status" data-status role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="case-suggestions is-hidden" data-suggestions>
+    <h2>Предложение кейса</h2>
+    <article class="case-idea-card">
+      <h3 class="case-idea-title" data-idea-title></h3>
+      <div class="case-suggestion-text" data-idea></div>
+    </article>
+    <form class="case-idea-editor is-hidden" data-idea-editor>
+      <label class="case-field"><span>Название кейса</span><input name="title" type="text" required></label>
+      <label class="case-field"><span>Описание</span><textarea name="description" rows="6" required></textarea></label>
+      <div class="case-idea-actions"><button class="case-submit" type="submit">Сохранить</button><button class="case-edit-button" type="button" data-cancel-edit>Отмена</button></div>
+    </form>
+    <div class="case-idea-actions" data-idea-actions>
+      <button class="case-submit" type="button" data-use-idea>Выбрать эту идею</button>
+      <button class="case-edit-button" type="button" data-edit-idea>Редактировать</button>
+    </div>
+  </section>
+
+  <section class="ready-cases">
+    <h2>Готовый кейс</h2>
+    <div class="ready-case-grid">
+      {% for case in ready_cases %}
+      <article class="ready-case" data-ready-case data-title="{{ case.title }}" data-description="{{ case.description }}">
+        <span class="ready-case-area">{{ case.area }}</span>
+        <h3>{{ case.title }}</h3>
+        <p class="ready-case-description"><span>{{ case.preview }}</span><span class="ready-case-continuation" data-case-continuation hidden> {{ case.details }}</span><button type="button" class="ready-case-more" data-case-more aria-expanded="false">Подробнее</button></p>
+        <button type="button" class="ready-case-button" data-select-ready>Выбрать кейс</button>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="case-selected is-hidden" data-selected>
+    <span class="case-label">Ваш выбор</span>
+    <h2 data-selected-title></h2>
+    <div class="case-selected-description" data-selected-description></div>
+  </section>
+</section>
+{% include "core/_pager.html" %}
+{{ ready_cases|json_script:"ready-case-examples" }}
+{% endblock %}

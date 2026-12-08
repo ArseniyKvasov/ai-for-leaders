@@ -1,0 +1,76 @@
+{% extends "core/base_page.html" %}
+{% load static %}
+
+{% block panel %}
+  <div class="module-title-row">
+    <h2 class="module-title">{{ module.title }}</h2>
+    <button class="progress-toggle" type="button" data-progress-toggle data-progress-key="module-{{ module.num }}" aria-pressed="false">Отметить как пройдено</button>
+  </div>
+  {% if module.project_case %}
+  <section class="project-case">
+    <span class="project-case-label">Кейс</span>
+    <h3 data-project-case-title>{{ module.project_case.title }}</h3>
+    <p data-project-case-description>{{ module.project_case.description }}</p>
+  </section>
+
+  <h3 class="project-checklist-title">Чек-лист проекта</h3>
+  <div class="tool-checklist project-checklist">
+    <section class="tool-checklist-stage">
+      <span class="tool-checklist-number">01</span>
+      <div><h3>Продумайте проект сами</h3>
+        <ul><li><label><input type="checkbox"> Опишите, как выглядит решение и что должен уметь ИИ-ассистент.</label></li></ul>
+      </div>
+    </section>
+    <section class="tool-checklist-stage">
+      <span class="tool-checklist-number">02</span>
+      <div><h3>Проведите брейншторм с ChatGPT</h3>
+        <ul><li><label><input type="checkbox"> Попросите ChatGPT покритиковать идею, найти слабые места и предложить альтернативы.</label></li></ul>
+      </div>
+    </section>
+    <section class="tool-checklist-stage">
+      <span class="tool-checklist-number">03</span>
+      <div><h3>Реализуйте решение в ChatGPT Sites</h3>
+        <ul class="project-substeps">
+          <li><label><input type="checkbox"> Напишите <code>grill me</code>, чтобы ChatGPT задал уточняющие вопросы.</label></li>
+          <li><label><input type="checkbox"> Попросите составить план реализации.</label></li>
+          <li><label><input type="checkbox"> Прочитайте план; если всё устраивает - попросите реализовать его через ChatGPT Sites (кнопка на панели слева).</label></li>
+        </ul>
+      </div>
+    </section>
+    <section class="tool-checklist-stage">
+      <span class="tool-checklist-number">04</span>
+      <div><h3>Добавьте тестовые данные</h3>
+        <ul><li><label><input type="checkbox"> Попросите ChatGPT сгенерировать вымышленные данные для проверки основных сценариев и ошибок.</label></li></ul>
+      </div>
+    </section>
+    <section class="tool-checklist-stage">
+      <span class="tool-checklist-number">05</span>
+      <div><h3>При необходимости подключите API</h3>
+        <ul><li><label><input type="checkbox"> Добавьте выданный API-ключ в .env (спросите инструкцию у ChatGPT).</label></li></ul>
+        <pre class="project-env"><code>BASE_URL=https://opencode.ai/inference/go/openai/v1
+API_KEY=your_api_key
+MODEL=glm-5.3-flash</code></pre>
+      </div>
+    </section>
+  </div>
+  <script src="{% static 'js/project-case.js' %}?v=1" defer></script>
+  {% else %}
+  {% for s in module.sections %}
+  <div class="m-section-head">
+    <p class="section-intro">{{ s.intro }}</p>
+  </div>
+  <div class="page-cards">
+    {% for sub in s.subs %}
+    <a class="page-card" href="{% url 'core:sub' module.num sub.slug %}">
+      <span class="page-card-num">{{ forloop.counter|stringformat:"02d" }}</span>
+      <span class="page-card-title">{{ sub.title }}</span>
+      <span class="page-card-arrow" aria-hidden="true"><svg class="bi" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" ><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></svg></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% empty %}
+  <p class="module-empty">Содержание модуля появится позже.</p>
+  {% endfor %}
+  {% endif %}
+  {% include "core/_pager.html" %}
+{% endblock %}
