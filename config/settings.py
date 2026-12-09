@@ -36,6 +36,9 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Nginx is the trusted TLS-terminating proxy; the app port is bound to loopback.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 
 # Application definition
 
